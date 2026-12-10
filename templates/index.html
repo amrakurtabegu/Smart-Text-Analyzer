@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Smart Text Analyzer – Akıllı Metin Analiz Sistemi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<aside class="side" id="side">
+  <div class="brand"><span class="logo">✦</span><div><b>Smart Text Analyzer</b><small>Akıllı Metin Analiz Sistemi</small></div></div>
+  <nav>
+    <a href="#analiz">📝 Metin Analizi</a>
+    <a href="#sonuclar">📊 Analiz Sonuçları</a>
+    <a href="#ozellikler">🧠 Özellikler</a>
+    <a href="#mimari">🧩 Mimari</a>
+    <a href="#hakkinda">ℹ️ Proje Hakkında</a>
+  </nav>
+  <p class="foot">NLP Servisleri Entegrasyonu<br>Azure AI Language</p>
+</aside>
+<button class="burger" id="burger" aria-label="Menü">☰</button>
+
+<main>
+<section id="analiz" class="hero">
+  <h1>Metin Analizi</h1>
+  <p>Metninizi Yapay Zekâ ile analiz edin.</p>
+  <div class="editor">
+    <textarea id="text" rows="8" placeholder="Örnek: Microsoft, Nisan 2024'te İstanbul'da yeni bir yapay zekâ merkezi açtı. Kullanıcılar hizmetten çok memnun kaldı."></textarea>
+    <div class="bar">
+      <span class="count"><b id="chars">0</b> karakter · <b id="words">0</b> kelime</span>
+      <div class="actions">
+        <select id="example" aria-label="Örnek metin dili"><option value="tr">Türkçe</option><option value="en">English</option><option value="sq">Shqip</option></select>
+        <button class="btn ghost" id="btnExample">Örnek Metin Kullan</button>
+        <button class="btn ghost" id="btnClear">Metni Temizle</button>
+        <button class="btn primary" id="btnAnalyze"><span class="spin"></span><span id="btnLabel">Analiz Et</span></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="sonuclar" hidden>
+  <h2>Analiz Sonuçları</h2>
+  <div class="grid">
+    <article class="card" id="cSent"><h3>Duygu Analizi</h3><div class="body"></div></article>
+    <article class="card" id="cLang"><h3>Dil Algılama</h3><div class="body"></div></article>
+    <article class="card wide" id="cKey"><h3>Anahtar Kelime Çıkarımı</h3><p class="hint">Bu ifadeler metnin ana konularını temsil eder.</p><div class="body"></div></article>
+    <article class="card wide" id="cEnt"><h3>Varlık Tanıma</h3><p class="hint">Kişi, kurum, yer, tarih gibi varlıklar kategorilerine göre gösterilir.</p><div class="body"></div></article>
+  </div>
+</section>
+
+<section id="ozellikler">
+  <h2>NLP Özellikleri</h2>
+  <div class="grid feats">
+    <div class="card"><h3>Duygu Analizi</h3><p>Metnin olumlu, olumsuz veya nötr olduğunu ve her biri için güven skorunu belirler.</p></div>
+    <div class="card"><h3>Anahtar Kelime Çıkarımı</h3><p>Metindeki en önemli ifadeleri bularak ana konuları özetler.</p></div>
+    <div class="card"><h3>Dil Algılama</h3><p>Metnin hangi dilde yazıldığını ve dil kodunu otomatik tespit eder.</p></div>
+    <div class="card"><h3>Varlık Tanıma</h3><p>Kişi, kurum, konum, tarih gibi adlandırılmış varlıkları tanır.</p></div>
+  </div>
+</section>
+
+<section id="mimari">
+  <h2>Sistem Mimarisi</h2>
+  <div class="flow"><span>Kullanıcı</span><i>→</i><span>Web Arayüzü</span><i>→</i><span>Flask Backend</span><i>→</i><span>Azure AI Language API</span><i>→</i><span>Analiz Sonuçları</span></div>
+</section>
+
+<section id="hakkinda">
+  <h2>Proje Hakkında</h2>
+  <div class="card"><p>Bu proje, “NLP Servisleri Entegrasyonu – Azure AI Language” dersi kapsamında geliştirilmiştir. Doğal Dil İşleme (NLP), bilgisayarların insan dilini anlamasını sağlayan yapay zekâ alanıdır. Azure AI Language, bu işlemleri REST API ile sunan bir Microsoft bulut hizmetidir. API anahtarı yalnızca sunucuda tutulur; tarayıcıya hiçbir zaman gönderilmez.</p></div>
+</section>
+</main>
+<div id="toasts"></div>
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
